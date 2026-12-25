@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <p>กำลังพาไปที่ LINE...</p>
+  <script>
+    const LIFF_ID = 'ใส่_LIFF_ID';
+    const SCRIPT_URL = 'ใส่_URL_ที่ลงท้าย_/exec';
+    const OA_URL = 'https://line.me/R/ti/p/%40067nwgrx';
+
+    async function main() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          liff.login({ redirectUri: location.href });
+          return;
+        }
+        const src = new URLSearchParams(location.search).get('src');
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify({ idToken: liff.getIDToken(), src })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+      location.replace(OA_URL);
+    }
+    main();
+  </script>
+</body>
+</html>
